@@ -24,12 +24,13 @@ Dialog {
     }
 
     onAccepted: {
+        const price = priceField.text.replace(",", ".")
         const ok = appDb.addBook(
                      isbnField.text,
                      titleField.text,
                      authorField.text,
                      publisherField.text,
-                     priceField.text,
+                     price,
                      yearField.text,
                      editionField.text
                      )
