@@ -284,7 +284,7 @@ ApplicationWindow {
 
         Dialog {
             id: aboutDialog
-            title: qsTr("About library")
+            title: qsTr("About Library")
             modal: true
             anchors.centerIn: Overlay.overlay
             standardButtons: Dialog.Ok

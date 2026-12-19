@@ -4,7 +4,7 @@ project(LibraryQML VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Sql)
+find_package(Qt6 REQUIRED COMPONENTS Quick Sql LinguistTools)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -28,6 +28,13 @@ qt_add_qml_module(appLibraryQML
         src/config.cpp
         src/db.h
         src/db.cpp
+)
+
+qt_add_translations(appLibraryQML
+    TS_FILES
+        translations/LibraryQML_pt.ts
+    RESOURCE_PREFIX "/i18n"
+    LUPDATE_OPTIONS -no-obsolete
 )
 
 target_include_directories(appLibraryQML

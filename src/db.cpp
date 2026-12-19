@@ -34,7 +34,7 @@ bool Db::connectToDatabase(const QString &hostname, const QString &database,
     db.setPassword(password);
 
     if (!db.open()) {
-        const QString err = "Unable to connect to MySQL: " + db.lastError().text();
+        const QString err = tr("Unable to connect to MySQL: ") + db.lastError().text();
         qWarning() << err;
         emit errorOccurred(err);
         return false;
@@ -56,8 +56,28 @@ void Db::refreshTable() {
 
     model->setTable("books");
     if (!model->select()) {
-        qWarning() << "Select error:" << model->lastError().text();
-        emit errorOccurred("Select error: " + model->lastError().text());
+        qWarning() << tr("Select error:") << model->lastError().text();
+        emit errorOccurred(tr("Select error: ") + model->lastError().text());
+    }
+
+    const struct {
+        const char *field;
+        QString label;
+    } headers[] = {
+        {"isbn", tr("ISBN")},
+        {"title", tr("Title")},
+        {"author", tr("Author")},
+        {"publisher", tr("Publisher")},
+        {"price", tr("Price")},
+        {"year", tr("Year")},
+        {"edition", tr("Edition")}
+    };
+
+    for (const auto &h : headers) {
+        const int col = model->fieldIndex(h.field);
+        if (col >= 0) {
+            model->setHeaderData(col, Qt::Horizontal, h.label);
+        }
     }
 }
 
@@ -82,14 +102,14 @@ bool Db::addBook(const QString &isbn, const QString &title,
     query.bindValue(":edition", edition);
 
     if (!query.exec()) {
-        const QString err = "Insert failed: " + query.lastError().text();
+        const QString err = tr("Insert failed: ") + query.lastError().text();
         qWarning() << err;
         emit errorOccurred(err);
         return false;
     }
 
     refreshTable();
-    qDebug() << "Title:" << title << "| BOOK SUCCESSFULLY INSERTED";
+    qDebug() << tr("Title:") << title << tr("| BOOK SUCCESSFULLY INSERTED");
     return true;
 }
 
