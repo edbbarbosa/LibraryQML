@@ -16,7 +16,9 @@ CREATE TABLE books (
     price DECIMAL(65,2) NOT NULL,
     year SMALLINT UNSIGNED NOT NULL,
     edition VARCHAR(50) NOT NULL,
-    PRIMARY KEY (isbn)
+    PRIMARY KEY (isbn),
+    CONSTRAINT chk_books_isbn_min_13 CHECK (CHAR_LENGTH(isbn) >= 13),
+    CONSTRAINT chk_books_isbn_digits CHECK (isbn REGEXP '^[0-9]{13}$')
 );
 ``` 
 
